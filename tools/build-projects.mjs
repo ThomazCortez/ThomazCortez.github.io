@@ -150,6 +150,7 @@ projects.forEach((p) => {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Host+Grotesk:wght@400;500&display=swap">
   <link rel="stylesheet" href="${up}assets/css/site.css">
   <link rel="expect" href="#fim" blocking="render">
+  <script src="${up}assets/js/theme.js"></script>
   <script src="${up}assets/js/lang.js"></script>
 </head>
 <body class="project">

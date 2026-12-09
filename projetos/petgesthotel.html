@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PetGestHotel · Thomaz Barrago</title>
-  <meta name="description" content="Um hotel para animais: reservas de quartos e serviços num site e numa app Android, ligados à mesma API.">
+  <meta name="description" content="Um hotel para cães e gatos: o dono reserva no site, acompanha a estadia e fala com a equipa, que gere tudo num back-office.">
   <meta name="theme-color" content="#ebebe8">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Thomaz Barrago">
   <meta property="og:title" content="PetGestHotel · Thomaz Barrago">
-  <meta property="og:description" content="Um hotel para animais: reservas de quartos e serviços num site e numa app Android, ligados à mesma API.">
+  <meta property="og:description" content="Um hotel para cães e gatos: o dono reserva no site, acompanha a estadia e fala com a equipa, que gere tudo num back-office.">
   <meta property="og:locale" content="pt_PT">
   <meta property="og:url" content="https://thomazcortez.github.io/projetos/petgesthotel.html">
   <meta property="og:image" content="https://thomazcortez.github.io/assets/img/petgesthotel-scroll-poster.jpg">
-  <meta property="og:image:alt" content="Visita ao PetGestHotel: página inicial, sobre nós, entrar e criar conta">
+  <meta property="og:image:alt" content="Visita ao PetGestHotel: página inicial, início de sessão, área de cliente, uma estadia e a ficha de um animal">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://thomazcortez.github.io/projetos/petgesthotel.html">
   <link rel="alternate" hreflang="pt" href="https://thomazcortez.github.io/projetos/petgesthotel.html">
@@ -43,20 +43,20 @@
     </header>
     <div class="hero__body" data-reveal>
       <h1 class="display p-title" style="--len: 12">PetGestHotel</h1>
-      <p class="lead">Um hotel para animais: reservas de quartos e serviços num site e numa app Android, ligados à mesma API.</p>
+      <p class="lead">Um hotel para cães e gatos: o dono reserva no site, acompanha a estadia e fala com a equipa, que gere tudo num back-office.</p>
       <div class="hero__actions">
-          <a class="btn" href="../index.html#contacto">Falar sobre este projeto <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/ThomazCortezESTG/PetGestHotel" target="_blank" rel="noopener">Ver o código <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (abre noutro separador)</span></a>
       </div>
       <dl class="p-facts">
-        <div><dt>Ano</dt><dd>2026, em curso</dd></div>
+        <div><dt>Ano</dt><dd>2026, 2.º ano do CTeSP</dd></div>
         <div><dt>Papel</dt><dd>Equipa de 3</dd></div>
-        <div><dt>Estado</dt><dd>Projeto final do 1.º semestre</dd></div>
-        <div><dt>Tecnologias</dt><dd>Yii2 Advanced, PHP, MySQL, Android</dd></div>
+        <div><dt>Estado</dt><dd>Site concluído, app Android em curso</dd></div>
+        <div><dt>Tecnologias</dt><dd>Yii2, PHP, MySQL, MQTT, Android</dd></div>
       </dl>
     </div>
   </div>
   <div class="p-stage" data-reveal>
-    <div class="work__shot"><video src="../assets/video/petgesthotel-scroll.mp4" poster="../assets/img/petgesthotel-scroll-poster.jpg" width="1280" height="800" muted loop playsinline preload="metadata" aria-label="Visita ao PetGestHotel: página inicial, sobre nós, entrar e criar conta"></video></div>
+    <div class="work__shot"><video src="../assets/video/petgesthotel-scroll.mp4" poster="../assets/img/petgesthotel-scroll-poster.jpg" width="1280" height="800" muted loop playsinline preload="metadata" aria-label="Visita ao PetGestHotel: página inicial, início de sessão, área de cliente, uma estadia e a ficha de um animal"></video></div>
   </div>
 </div>
 
@@ -65,37 +65,61 @@
     <div class="p-intro__text" data-reveal>
       <h2 class="h2" id="desafio-h">O desafio</h2>
       <div class="p-statement">
-        <p>Um hotel para animais precisa de gerir quartos, reservas, serviços extra e a comunicação com os donos. O projeto junta tudo num sistema com site, API e app móvel.</p>
+        <p>Quem deixa o animal num hotel quer saber como ele está. O hotel precisa de gerir quartos, reservas, serviços extra e pagamentos. Juntámos as duas coisas num só sistema, com site, back-office, API e app Android.</p>
       </div>
     </div>
     <div data-reveal>
     <figure class="p-fig">
-      <div class="work__shot"><img src="../assets/img/petgesthotel-index.webp" alt="Página inicial do PetGestHotel com o formulário de disponibilidade por datas e tipo de animal" width="2000" height="1011" loading="lazy"></div>
-      <figcaption>Página inicial do site, ainda em desenvolvimento.</figcaption>
+      <div class="work__shot"><img src="../assets/img/petgesthotel-inicio.webp" alt="Área de cliente do PetGestHotel com o dia do animal no hotel, quem o acompanha e o formulário de nova reserva" width="2000" height="1250" loading="lazy"></div>
+      <figcaption>Área de cliente: o que o animal fez hoje e quem o acompanha.</figcaption>
     </figure>
     </div>
   </section>
 
   <section class="field p-built" aria-labelledby="feito-h">
     <div class="p-built__grid" data-reveal>
-      <h2 class="h2" id="feito-h">O que vamos fazer</h2>
+      <h2 class="h2" id="feito-h">O que fizemos</h2>
       <ul class="p-list">
-          <li>Reserva de quartos e serviços para o animal, com pesquisa de disponibilidade por datas.</li>
-          <li>Quatro perfis: visitante, cliente, colaborador e administrador.</li>
-          <li>Uma API que serve o site e a app Android.</li>
-          <li>Chat na app entre o cliente e os colaboradores do hotel.</li>
+          <li>Reservas com datas e quarto para cada animal, serviços extra e bloqueio de sobreposições.</li>
+          <li>O estado de cada reserva, do pedido ao check-out, e um diário da estadia com refeições, passeios e medicação.</li>
+          <li>Chat em tempo real entre o dono e o colaborador responsável, com fotos e vídeos.</li>
+          <li>Faturas e pagamento online, em modo de teste do Stripe.</li>
+          <li>Back-office para colaboradores e administradores, com permissões por perfil.</li>
+          <li>Uma API REST com sessão por token, usada pela app Android.</li>
         </ul>
+    </div>
+  </section>
+
+  <section class="section p-more" aria-labelledby="ecras-h">
+    <h2 class="h2" id="ecras-h" data-reveal>Mais ecrãs</h2>
+    <div class="p-more__grid p-more__grid--3" data-reveal>
+    <figure class="p-fig">
+      <div class="p-bare"><img src="../assets/img/petgesthotel-android.webp" alt="Quatro ecrãs da app Android: início de sessão, perfil, lista de animais e ficha de um animal" width="2000" height="1250" loading="lazy"></div>
+      <figcaption>App Android: início de sessão, perfil e animais, ligados à mesma API do site.</figcaption>
+    </figure>
+    <figure class="p-fig">
+      <div class="work__shot"><img src="../assets/img/petgesthotel-estadia.webp" alt="Página de uma estadia em curso com o estado da reserva e o diário do animal" width="2000" height="1250" loading="lazy"></div>
+      <figcaption>Uma estadia em curso: o estado da reserva e o diário que a equipa vai preenchendo.</figcaption>
+    </figure>
+    <figure class="p-fig">
+      <div class="work__shot"><img src="../assets/img/petgesthotel-backoffice.webp" alt="Back-office com uma reserva: diário da estadia, check-out, pagamento e dados do cliente" width="2000" height="1250" loading="lazy"></div>
+      <figcaption>Back-office: a equipa regista o diário, faz o check-out e emite a fatura.</figcaption>
+    </figure>
     </div>
   </section>
 
   <section class="section p-notes" aria-label="Detalhes técnicos">
     <div class="p-note" data-reveal>
       <h2 class="h3">Como funciona</h2>
-      <p>O site e a API são feitos em Yii2 Advanced, com migrations para a base de dados e a estrutura de models, views e controllers da framework. A app Android consome a mesma API.</p>
+      <p>Yii2 Advanced, com o site e o back-office separados e a base de dados MySQL criada por migrations. As mensagens ficam na base de dados e o Mosquitto (MQTT) avisa o site e a app quando chega uma nova; se estiver desligado, as páginas perguntam ao servidor de 15 em 15 segundos. A app Android, em Java, fala com a API através do Volley.</p>
+    </div>
+    <div class="p-note" data-reveal>
+      <h2 class="h3">A minha parte</h2>
+      <p>Fiz a página inicial e a área de cliente do site, os animais com fotografia e documentos, as reservas, o chat em tempo real, as faturas com o Stripe e a API para a app. Na app Android fiz o início de sessão, o registo, a recuperação da palavra-passe e o perfil.</p>
     </div>
     <div class="p-note" data-reveal>
       <h2 class="h3">Estado</h2>
-      <p>Já temos a página inicial, com a pesquisa de disponibilidade. Esta página vai ser atualizada à medida que o projeto avança.</p>
+      <p>O site e o back-office estão praticamente concluídos. Na app já funcionam o início de sessão, o registo e o perfil com os animais; as reservas e o chat na app vêm a seguir.</p>
     </div>
   </section>
 </main>

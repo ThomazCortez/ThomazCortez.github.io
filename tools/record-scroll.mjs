@@ -118,6 +118,11 @@ try {
     await b.evaluate(HELPERS);
     if (clip.css) await b.evaluate(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(clip.css)}; document.head.append(s); })()`);
     for (const step of clip.setup || []) await run(b, step);
+    // A setup step may have loaded another page (signing in, say): bring the helpers and styles back.
+    if (clip.setup && !(await b.evaluate('!!window.__rec'))) {
+      await b.evaluate(HELPERS);
+      if (clip.css) await b.evaluate(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(clip.css)}; document.head.append(s); })()`);
+    }
     await b.evaluate('scrollTo(0, 0)');
     await sleep(500);
 
